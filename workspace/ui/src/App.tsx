@@ -45,6 +45,20 @@ function Tilt({ children, className = "card" }: { children: React.ReactNode; cla
   );
 }
 
+/* Atlas 3D Sourcing → Support → Supply — versi workspace. */
+function Atlas() {
+  return (
+    <div className="hero-visual atlas-visual" aria-hidden="true">
+      <div className="atlas-stage">
+        <i className="atlas-slab s1" /><i className="atlas-slab s2" /><i className="atlas-slab s3" />
+      </div>
+      <span className="atlas-chip c1">Sourcing</span>
+      <span className="atlas-chip c2">Support</span>
+      <span className="atlas-chip c3">Supply</span>
+    </div>
+  );
+}
+
 const stagger = { show: { transition: { staggerChildren: 0.06 } } };
 const rise = { hidden: { opacity: 0, y: 14 }, show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: [0.22, 1, 0.36, 1] as const } } };
 
@@ -87,7 +101,7 @@ function Home({ go }: { go: (v: View) => void }) {
       <motion.div variants={rise}><Header title="Intelligence overview" sub="Ruang kendali operasional AIL LABS — workflow bisnis, supplier, klinik, dan intelligence dalam satu workspace." /></motion.div>
       <motion.section variants={rise} className="home-hero">
         <div className="hero-copy"><div className="eyebrow"><span className="pulse-dot" /> AIL INTELLIGENCE ENVIRONMENT</div><h2>One workspace.<br/><span>More intelligent operations.</span></h2><p>Connect your business workflows with a private AI workspace built for clarity, control, and execution.</p><button className="btn primary" onClick={() => go("assistant")}>Open AI Command Center <span aria-hidden="true">↗</span></button></div>
-        <div className="hero-visual" aria-hidden="true"><div className="hero-ring ring-one"/><div className="hero-ring ring-two"/><div className="hero-core">✳</div><span className="hero-node node-a"/><span className="hero-node node-b"/><span className="hero-node node-c"/></div>
+        <Atlas />
         <div className="hero-foot"><span>PRIVATE BY DESIGN</span><span>HUMAN-LED AUTOMATION</span><span>AIL LABS / OS 01</span></div>
       </motion.section>
       <motion.div variants={rise} className="grid g3" style={{ marginBottom: 16 }}>
