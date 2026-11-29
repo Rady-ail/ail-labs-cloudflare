@@ -68,3 +68,19 @@
   .ail-3d-ready .a3-emblem,.ail-3d-ready .a3-stage,.ail-3d-ready :is(.product-real,.product-fallback){transform:none!important;transition:none!important}
   .ail-3d-ready :is(.product-visual:hover .product-real,.product-visual:hover .product-fallback){transform:none!important}
 }
+
+/* Tokenisasi warna lama tanpa mengubah nilai visualnya. */
+.sample-benefit{border-color:#D9C39F;background-color:#FBF7EF;color:#725B37}
+#ail-domus main .sample-benefit{border-color:var(--dm-edge)!important}
+#ail-domus main .sample-benefit :is(b,strong){color:var(--dm-orange-light)!important}
+.ico-refresh{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-2px;margin-right:6px;flex:none}
+/* Mirror domus sample panel — token class menggantikan bg-[#FBF7EF] */
+#ail-domus main :is(section.card,section .card,.bg-ail-ink,.sample-benefit){
+#ail-domus main section .sample-benefit{border-top:2px solid var(--dm-orange)!important;background:radial-gradient(600px 280px at 100% 0%,rgba(240,123,79,.14),transparent 70%),var(--dm-smoke)!important}
+#ail-domus main :is(section.card,section .card,.bg-ail-ink,.sample-benefit) :is(.card,.bg-white,.bg-ail-clinical,.bg-white\/5,.bg-slate-50){
+#ail-domus main :is(section.card,section .card,.bg-ail-ink,.sample-benefit) :is(.border-slate-200,.border-slate-200\/80,.border-slate-100,.border-slate-300,.border-white\/10,.border-\[\#D9C39F\]){border-color:var(--dm-edge)!important}
+#ail-domus main :is(section.card,section .card,.bg-ail-ink,.sample-benefit) :is(h1,h2,h3,b,strong,label,.font-black,.font-bold){color:var(--dm-on-dark)}
+#ail-domus main :is(section.card,section .card,.bg-ail-ink,.sample-benefit) :is(.text-ail-teal,.text-\[\#0F4C4A\]){color:var(--dm-cyan-bright)!important}
+#ail-domus main :is(section.card,section .card,.bg-ail-ink,.sample-benefit) :is(.text-ail-gold,.text-\[\#725B37\]){color:var(--dm-orange-light)!important}
+#ail-domus main :is(section.card,section .card,.bg-ail-ink,.sample-benefit) :is(.text-slate-600,.text-slate-500,.text-white\/70,.text-white\/65,.text-white\/55){color:var(--dm-on-dark-muted)!important}
+#ail-domus main :is(section.card,section .card,.bg-ail-ink,.sample-benefit) :is(.text-slate-400,.text-white\/45,.text-white\/40){color:var(--dm-on-dark-faint)!important}
