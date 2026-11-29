@@ -178,3 +178,22 @@ a.chip{color:inherit;text-decoration:none}a.chip:hover{border-color:var(--cyan)}
 @media(max-width:760px){.home-hero .atlas-visual{width:150px;height:130px;right:-34px;top:96px;opacity:.28}.home-hero .atlas-chip{display:none}.atlas-chip{font-size:7px;padding:3px 5px}}
 @media(prefers-reduced-motion:reduce){.atlas-stage,.os-sidebar .brand-mark,.overview-tile,.system-card,.agent-info-card,.telemetry-kpi{transform:none!important}}
 
+/* Full CGI stage — React Motion driven, no WebGL. */
+.home-hero .cgi-stage{position:absolute;width:330px;height:280px;right:5%;top:6%;perspective:1000px;z-index:2;touch-action:none}
+.cgi-rig{position:absolute;inset:0;transform-style:preserve-3d}
+.cgi-ring{position:absolute;display:block;border:1px solid rgba(85,230,242,.38);border-radius:50%;box-shadow:0 0 34px rgba(85,230,242,.10),inset 0 0 26px rgba(85,230,242,.05)}
+.cgi-ring.r1{inset:20%}
+.cgi-ring.r2{inset:10%;border-color:rgba(156,140,255,.34)}
+.cgi-ring.r3{inset:29%;border-style:dashed;border-color:rgba(255,156,117,.32)}
+.cgi-core{position:absolute;left:50%;top:50%;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:26px;display:grid;place-items:center;border:1px solid rgba(85,230,242,.5);background:linear-gradient(145deg,rgba(85,230,242,.24),rgba(156,140,255,.18));box-shadow:0 0 70px rgba(85,230,242,.24),inset 0 1px 0 rgba(255,255,255,.32);cursor:grab}
+.cgi-core:active{cursor:grabbing}
+.cgi-core span{font-size:34px;font-weight:850;letter-spacing:-.06em;color:var(--cyan)}
+.cgi-node{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+.cgi-node.n1{top:16%;right:22%}.cgi-node.n2{bottom:20%;left:18%;background:var(--orange);box-shadow:0 0 16px var(--orange)}
+.cgi-label{position:absolute;font-size:9px;font-weight:850;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);background:var(--surface2);border:1px solid var(--line-strong);border-radius:7px;padding:5px 8px;box-shadow:0 8px 18px rgba(0,0,0,.14);white-space:nowrap}
+.cgi-label.l1{left:1%;top:24%}.cgi-label.l2{left:42%;top:56%}.cgi-label.l3{right:1%;top:14%;color:var(--orange)}
+[data-theme=frost] .cgi-ring{border-color:rgba(22,151,180,.3)}
+[data-theme=frost] .cgi-label{box-shadow:0 8px 18px rgba(35,54,91,.14)}
+@media(max-width:760px){.home-hero .cgi-stage{display:none}.cgi-label{display:none}}
+@media(prefers-reduced-motion:reduce){.cgi-rig,.cgi-core,.cgi-ring,.cgi-node{transform:none!important}}
+
