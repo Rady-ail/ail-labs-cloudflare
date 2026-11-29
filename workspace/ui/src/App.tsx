@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from "motion/react";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { Icon } from "./icons";
 import { Operations, EmailStatus } from "./Operations";
 import { AgentWorkspace } from "./AgentWorkspace";
@@ -45,17 +45,52 @@ function Tilt({ children, className = "card" }: { children: React.ReactNode; cla
   );
 }
 
-/* Atlas 3D Sourcing → Support → Supply — versi workspace. */
-function Atlas() {
+/* CGI stage — penuh React Motion: parallax pointer, orbit kontinu, drag, reduced-motion. */
+function CgiStage() {
+  const ref = useRef<HTMLDivElement>(null);
+  const reduce = useReducedMotion();
+  const mx = useMotionValue(0), my = useMotionValue(0);
+  const sx = useSpring(mx, { stiffness: 90, damping: 18 });
+  const sy = useSpring(my, { stiffness: 90, damping: 18 });
+  const ry = useTransform(sx, [-0.5, 0.5], [-22, 22]);
+  const rx = useTransform(sy, [-0.5, 0.5], [16, -16]);
+  const float = useTransform(sy, [-0.5, 0.5], [10, -10]);
+
   return (
-    <div className="hero-visual atlas-visual" aria-hidden="true">
-      <div className="atlas-stage">
-        <i className="atlas-slab s1" /><i className="atlas-slab s2" /><i className="atlas-slab s3" />
-      </div>
-      <span className="atlas-chip c1">Sourcing</span>
-      <span className="atlas-chip c2">Support</span>
-      <span className="atlas-chip c3">Supply</span>
-    </div>
+    <motion.div
+      ref={ref}
+      className="cgi-stage"
+      aria-hidden="true"
+      onPointerMove={(e) => {
+        if (e.pointerType === "touch" || !ref.current) return;
+        const r = ref.current.getBoundingClientRect();
+        mx.set((e.clientX - r.left) / r.width - 0.5);
+        my.set((e.clientY - r.top) / r.height - 0.5);
+      }}
+      onPointerLeave={() => { mx.set(0); my.set(0); }}
+    >
+      <motion.div className="cgi-rig" style={{ rotateX: reduce ? 0 : rx, rotateY: reduce ? 0 : ry, y: reduce ? 0 : float }}>
+        <motion.i className="cgi-ring r1" style={{ rotateX: 68 }} animate={reduce ? {} : { rotateZ: 360 }} transition={{ duration: 26, repeat: Infinity, ease: "linear" }} />
+        <motion.i className="cgi-ring r2" style={{ rotateY: 66 }} animate={reduce ? {} : { rotateZ: -360 }} transition={{ duration: 19, repeat: Infinity, ease: "linear" }} />
+        <motion.i className="cgi-ring r3" style={{ rotateX: 72 }} animate={reduce ? {} : { rotateZ: 360 }} transition={{ duration: 34, repeat: Infinity, ease: "linear" }} />
+        <motion.div
+          className="cgi-core"
+          drag={!reduce}
+          style={{ z: 40 }}
+          dragConstraints={ref}
+          dragElastic={0.12}
+          animate={reduce ? {} : { y: [0, -12, 0], scale: [1, 1.04, 1] }}
+          transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <span>S3</span>
+        </motion.div>
+        <motion.span className="cgi-node n1" animate={reduce ? {} : { opacity: [0.35, 1, 0.35], scale: [1, 1.4, 1] }} transition={{ duration: 3.2, repeat: Infinity }} />
+        <motion.span className="cgi-node n2" animate={reduce ? {} : { opacity: [1, 0.35, 1], scale: [1.3, 1, 1.3] }} transition={{ duration: 4.1, repeat: Infinity }} />
+      </motion.div>
+      <motion.span className="cgi-label l1" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.2 }}>Sourcing</motion.span>
+      <motion.span className="cgi-label l2" initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.35 }}>Support</motion.span>
+      <motion.span className="cgi-label l3" initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.5 }}>Supply</motion.span>
+    </motion.div>
   );
 }
 
@@ -101,7 +136,7 @@ function Home({ go }: { go: (v: View) => void }) {
       <motion.div variants={rise}><Header title="Intelligence overview" sub="Ruang kendali operasional AIL LABS — workflow bisnis, supplier, klinik, dan intelligence dalam satu workspace." /></motion.div>
       <motion.section variants={rise} className="home-hero">
         <div className="hero-copy"><div className="eyebrow"><span className="pulse-dot" /> AIL INTELLIGENCE ENVIRONMENT</div><h2>One workspace.<br/><span>More intelligent operations.</span></h2><p>Connect your business workflows with a private AI workspace built for clarity, control, and execution.</p><button className="btn primary" onClick={() => go("assistant")}>Open AI Command Center <span aria-hidden="true">↗</span></button></div>
-        <Atlas />
+        <CgiStage />
         <div className="hero-foot"><span>PRIVATE BY DESIGN</span><span>HUMAN-LED AUTOMATION</span><span>AIL LABS / OS 01</span></div>
       </motion.section>
       <motion.div variants={rise} className="grid g3" style={{ marginBottom: 16 }}>
