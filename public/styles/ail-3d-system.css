@@ -1,0 +1,70 @@
+/* AIL LABS — Clinical Atlas 3D layer (opsi B). Additive stylesheet. */
+.ail-3d-ready{
+  --a3-bg:#f4f8f8;
+  --a3-surface:#ffffff;
+  --a3-subtle:#e7f1f0;
+  --a3-ink:#0a2b2e;
+  --a3-ink-2:#35585a;
+  --a3-muted:#5c7576;
+  --a3-line:#d3e4e2;
+  --a3-accent:#0a8f9b;
+  --a3-accent-ink:#075e66;
+  --a3-accent-soft:#dff2f1;
+  --a3-warm:#e87649;
+  --a3-shadow:0 26px 62px rgba(9,45,48,.15);
+  --a3-radius:20px;
+}
+.ail-3d-ready body{overflow-x:clip}
+
+/* Kedalaman terukur pada permukaan kartu yang sudah ada. */
+.ail-3d-ready :is(.card,.panel-card,.category,.feature,.step,.cta,.compliance-card,.stat,.about-aside){
+  position:relative;
+  transform-style:preserve-3d;
+  transform:perspective(900px) rotateX(1.1deg);
+  transition:transform .35s cubic-bezier(.2,.75,.2,1),box-shadow .35s ease;
+}
+.ail-3d-ready :is(.card,.panel-card,.category,.feature,.step,.cta,.compliance-card,.stat,.about-aside):hover{
+  transform:perspective(900px) rotateX(2.4deg) translateY(-4px);
+}
+
+/* Tanda 3D kecil di samping judul — hadir di semua halaman. */
+.a3-emblem{
+  display:inline-block;width:26px;height:26px;position:relative;vertical-align:middle;
+  margin-right:10px;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(calc(-34deg + var(--a3-ry,0deg)));
+  transition:transform .25s ease-out;flex:none;
+}
+.a3-emblem i{position:absolute;inset:0;border:1.5px solid var(--a3-accent);border-radius:3px;background:var(--a3-accent-soft)}
+.a3-emblem i:nth-child(2){transform:translateZ(13px)}
+.a3-emblem i:nth-child(3){transform:rotateY(90deg) translateZ(13px)}
+.a3-emblem i:nth-child(4){transform:rotateX(90deg) translateZ(13px)}
+
+/* Atlas Sourcing → Support → Supply. */
+.a3-atlas{position:absolute;right:18px;top:18px;width:124px;height:112px;perspective:700px;pointer-events:none;z-index:2;--a3-ry:0deg}
+.a3-atlas--hero{right:5%;top:auto;bottom:7%;width:250px;height:220px;opacity:.92}
+.a3-stage{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(56deg) rotateZ(-38deg) rotateY(var(--a3-ry));transition:transform .25s ease-out}
+.a3-slab{position:absolute;left:14%;top:14%;width:72%;height:72%;border-radius:12px;border:1px solid var(--a3-line);background:var(--a3-surface);box-shadow:0 14px 30px rgba(9,45,48,.16)}
+.a3-slab.s1{transform:translate3d(-14px,12px,-28px);background:var(--a3-subtle);border-style:dashed}
+.a3-slab.s2{transform:translate3d(-7px,6px,-8px)}
+.a3-slab.s3{transform:translate3d(6px,-6px,26px);width:48%;height:48%;left:26%;top:26%;border-color:var(--a3-accent)}
+.a3-chip{position:absolute;background:var(--a3-surface);border:1px solid var(--a3-line);border-radius:6px;padding:3px 6px;font-size:8px;font-weight:850;letter-spacing:.03em;color:var(--a3-ink-2);box-shadow:0 6px 14px rgba(9,45,48,.12);white-space:nowrap}
+.a3-chip.c1{left:0;top:22%}
+.a3-chip.c2{left:42%;top:56%}
+.a3-chip.c3{right:0;top:12%;color:var(--a3-accent-ink)}
+.a3-atlas--hero .a3-chip{font-size:11px;padding:5px 9px}
+
+/* Katalog: kedalaman pada visual produk. */
+.ail-3d-ready .product-visual{perspective:700px}
+.ail-3d-ready :is(.product-real,.product-fallback){transition:transform .35s ease,box-shadow .35s ease}
+.ail-3d-ready .product-visual:hover :is(.product-real,.product-fallback){transform:rotateY(-10deg) rotateX(3deg) translateZ(18px);box-shadow:24px 26px 34px rgba(8,47,50,.20)}
+
+/* Admin: kedalaman dangkal, tetap glanceable. */
+.ail-3d-ready #appScreen .panel{transform:perspective(900px) rotateX(.8deg);transition:transform .3s ease,box-shadow .3s ease}
+.ail-3d-ready #appScreen .panel:hover{transform:perspective(900px) rotateX(1.6deg) translateY(-2px)}
+.ail-3d-ready #loginScreen{transform:perspective(900px) rotateX(2deg) translateZ(0)}
+
+@media(max-width:899px){.a3-atlas--hero{width:170px;height:150px;bottom:10%}.a3-atlas:not(.a3-atlas--hero){display:none}}
+@media(prefers-reduced-motion:reduce){
+  .ail-3d-ready :is(.card,.panel-card,.category,.feature,.step,.cta,.compliance-card,.stat,.about-aside,#appScreen .panel,#loginScreen),
+  .ail-3d-ready .a3-emblem,.ail-3d-ready .a3-stage,.ail-3d-ready :is(.product-real,.product-fallback){transform:none!important;transition:none!important}
+  .ail-3d-ready :is(.product-visual:hover .product-real,.product-visual:hover .product-fallback){transform:none!important}
+}
